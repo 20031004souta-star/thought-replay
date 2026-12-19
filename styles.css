@@ -13,3 +13,23 @@
 .tr2 .trtop strong{white-space:nowrap}
 .tr2 .trstage{height:clamp(220px,58vh,620px);height:clamp(220px,58svh,620px);overflow-y:auto;overflow-x:hidden;overflow-anchor:none;-webkit-overflow-scrolling:touch;padding:4px 2px}
 .tr2 .trctrl{border-top:1px solid #8292a940;margin-top:8px}
+
+/* Overview and cumulative tree share stationary, bottom-most controls. */
+.tr2 .trctrl{flex-shrink:0;touch-action:pan-y}
+.tr2 .trstage{height:clamp(210px,48svh,560px)}
+.tr2 .trgstage{height:clamp(300px,61vh,650px);height:clamp(300px,61svh,650px);display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.tr2 .trginfo{flex:0 1 auto;max-height:38%;min-height:70px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px 2px;font-size:14px}
+.tr2 .trginfo h3{margin:2px 0 4px;font-size:16px}
+.tr2 .trginfo .trdiff{padding:5px 8px;margin-top:5px}
+.tr2 .trgplot{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;background:var(--background-secondary,transparent);border-radius:9px}
+.tr2 .trgplot svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto;overflow:visible}
+.tr2 .trgoptions{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12px;min-height:38px}
+.tr2 .trgoptions label{display:flex;align-items:center;gap:4px}
+.tr2 .trgoptions button{font-size:12px;min-height:32px}
+.tr2 .trrecent rect{stroke-width:2.5}
+.tr2 .trrejected rect{stroke-dasharray:4 4;fill-opacity:.06}
+.tr2 .trnew{animation:trappear .26s ease-out both}
+@keyframes trappear{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tr2 .trnew{animation:none}}
+
+.tr2.trsummary .trstage{height:clamp(140px,26vh,250px);height:clamp(140px,26svh,250px)}
