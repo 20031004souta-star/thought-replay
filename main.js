@@ -26,7 +26,8 @@ function mount(src,el){
  try{
  const data=validate(JSON.parse(src)), root=add(el,'div','tr2');
  const top=add(root,'div','trtop');add(top,'span','','認識の変化をたどる');const count=add(top,'strong');
- const caption=add(root,'div','trref'),title=add(root,'h3'),plot=add(root,'div','trplot'),desc=add(root,'div'),change=add(root,'div','trdiff');
+ const stage=add(root,'div','trstage');stage.setAttribute('role','region');stage.setAttribute('aria-label','現在の思考段階');stage.tabIndex=0;
+ const caption=add(stage,'div','trref'),title=add(stage,'h3'),plot=add(stage,'div','trplot'),desc=add(stage,'div'),change=add(stage,'div','trdiff');
  const ctrl=add(root,'div','trctrl'),prev=add(ctrl,'button','','戻る'),bar=add(ctrl,'input'),next=add(ctrl,'button','','進む');
  prev.type=next.type='button';Object.assign(bar,{type:'range',min:'1',max:String(data.length),step:'1',value:'1'});
  bar.setAttribute('aria-label','思考の段階');
@@ -50,12 +51,16 @@ function mount(src,el){
  lines.forEach((l,z)=>shape(svg,'text',{x,y:y+29+(z-(lines.length-1)/2)*17,'font-size':12,fill:'currentColor','text-anchor':'middle'}).textContent=l);
  }));
  }
+ let current=0;
  function show(n){
  const i=Math.min(data.length,Math.max(1,n)),s=data[i-1];
+ if(i===current)return;
+ current=i;
  bar.value=String(i);count.textContent=i+' / '+data.length;prev.disabled=i===1;next.disabled=i===data.length;
  title.textContent=s.title;caption.textContent='本文 '+s.ref;desc.textContent=s.desc;change.textContent='変化　'+s.change;
  list.replaceChildren();for(const a of data.slice(0,i))add(list,'li','',a.ref+'　'+a.title);
  draw(s.rows);
+ stage.scrollTop=0;
  }
  prev.onclick=()=>show(+bar.value-1);next.onclick=()=>show(+bar.value+1);
  for(const event of ['input','change'])bar.addEventListener(event,()=>show(+bar.value));
