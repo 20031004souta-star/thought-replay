@@ -26,10 +26,10 @@ function mount(src,el){
  try{
  const data=validate(JSON.parse(src)), root=add(el,'div','tr2');
  const top=add(root,'div','trtop');add(top,'span','','認識の変化をたどる');const count=add(top,'strong');
+ const caption=add(root,'div','trref'),title=add(root,'h3'),plot=add(root,'div','trplot'),desc=add(root,'div'),change=add(root,'div','trdiff');
  const ctrl=add(root,'div','trctrl'),prev=add(ctrl,'button','','戻る'),bar=add(ctrl,'input'),next=add(ctrl,'button','','進む');
  prev.type=next.type='button';Object.assign(bar,{type:'range',min:'1',max:String(data.length),step:'1',value:'1'});
  bar.setAttribute('aria-label','思考の段階');
- const caption=add(root,'div','trref'),title=add(root,'h3'),plot=add(root,'div','trplot'),desc=add(root,'div'),change=add(root,'div','trdiff');
  const history=add(root,'details');add(history,'summary','','ここまでの認識と本文番号');const list=add(history,'ol');
  count.setAttribute('aria-live','polite');
  function draw(rows){
