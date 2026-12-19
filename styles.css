@@ -9,3 +9,7 @@
 .tr2 h3{font-size:18px;margin:5px 0 10px}
 .tr2 .trdiff{border-left:3px solid #42a488;padding:9px 12px;background:#42a48819;margin-top:10px}
 .tr2 summary{cursor:pointer;padding:12px 0}
+
+.tr2 .trtop strong{white-space:nowrap}
+.tr2 .trstage{height:clamp(220px,58vh,620px);height:clamp(220px,58svh,620px);overflow-y:auto;overflow-x:hidden;overflow-anchor:none;-webkit-overflow-scrolling:touch;padding:4px 2px}
+.tr2 .trctrl{border-top:1px solid #8292a940;margin-top:8px}
