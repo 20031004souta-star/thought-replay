@@ -1,9 +1,9 @@
 {
   "id": "thought-replay",
   "name": "Thought Replay",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "minAppVersion": "1.5.0",
-  "description": "Interactive thought records with touch-friendly timeline.",
+  "description": "Interactive overview and cumulative thought-tree replay.",
   "author": "Thought Replay",
   "isDesktopOnly": false
 }
