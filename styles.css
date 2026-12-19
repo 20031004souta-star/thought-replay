@@ -1,0 +1,11 @@
+.tr2{color:var(--text-normal,#243041);background:var(--background-primary,#fff);border:1px solid #8292a980;border-radius:16px;font:15px/1.65 system-ui,sans-serif;max-width:580px;margin:12px auto;padding:12px;overflow-wrap:anywhere}
+.tr2 *{box-sizing:border-box}
+.tr2 .trtop,.tr2 .trctrl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tr2 .trctrl{padding:6px 0;touch-action:pan-y}
+.tr2 .trctrl button{font-size:14px;padding:0 9px;height:44px;min-width:50px;cursor:pointer;border-radius:9px}
+.tr2 .trctrl input[type=range]{appearance:auto;-webkit-appearance:auto;flex:1;width:100%;min-width:0;height:48px;margin:0;touch-action:none;cursor:pointer;accent-color:#268f80;background:transparent}
+.tr2 .trplot svg{display:block;width:100%;max-width:410px;margin:8px auto;height:auto}
+.tr2 .trref{font-size:13px;opacity:.78}
+.tr2 h3{font-size:18px;margin:5px 0 10px}
+.tr2 .trdiff{border-left:3px solid #42a488;padding:9px 12px;background:#42a48819;margin-top:10px}
+.tr2 summary{cursor:pointer;padding:12px 0}
